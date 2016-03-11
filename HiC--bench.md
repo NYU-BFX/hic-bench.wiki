@@ -22,7 +22,7 @@ add new tools.
 
 #### How to initialize a new analysis
 
-	This is a code block
+	~/pipeline-master/code/code.main/pipeline-new-analysis <analysis type> /path/to/<project_name>
 
 #### How to execute a new analysis
 
