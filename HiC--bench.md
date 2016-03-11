@@ -30,8 +30,11 @@ Subsequent setup steps are detailed in the corresponding README files.
 
 #### How to execute a new analysis
 
-                
+        ~/pipeline-master/code/code.main/pipeline-execute <project name> <E-mail address>
 
+where `<project name>` is a meaningful name for the current analysis (e.g hicseq-IMR90-03112016) and `<E-mail address>`
+the e-mail address where the user wants to receive a notification when the job is complete. 
+                
 #### Software requirements
 
 The software listed here is required: bowtie2 aligner (**cite**), Python (2.7 or later) (along with Numpy, Scipy and Matplotlib libraries), R (3.0.2), GenomicTools (**cite**), various R packages (lattice, RColorBrewer, corrplot, reshape, gplots, preprocessCore, zoo, reshape2, plotrix, pastecs, boot, optparse, ggplot2, genlasso, igraph, Matrix, MASS, flsa, VennDiagram, futile.logger and plyr) and HiCPlotter (**cite**). More details on the versions of the packages can be found in the Manual (sessionInfo()). In addition, installation of mirnylib (https://bitbucket.org/mirnylab/mirnylib) Python library is required for matrix balancing based on IC (**cite**). The pipeline has been tested on a high-perfomance computing cluster based on Sun Grid Engine (SGE). The operating system used was Redhat Linux GNU (64 bit).
