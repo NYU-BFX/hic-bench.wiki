@@ -30,7 +30,7 @@ Subsequent setup steps are detailed in the corresponding README files.
 
 #### How to execute a new analysis
 
-        ~/pipeline-master/code/code.main/pipeline-execute <project name> <E-mail address>
+      ~/pipeline-master/code/code.main/pipeline-execute <project name> <E-mail address>
 
 where `<project name>` is a meaningful name for the current analysis (e.g hicseq-IMR90-03112016) and `<E-mail address>`
 the e-mail address where the user wants to receive a notification when the job is complete. 
