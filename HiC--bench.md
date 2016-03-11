@@ -1,6 +1,22 @@
 ### HiC-bench: a Hi-C analysis pipeline that allows combinatorial parameter exploration and benchmarking
 
-We introduce HiC-bench, a configurable computational pipeline for comprehensive and reproducible analysis of Hi-C sequencing data. HiC-bench performs alignment, filtering, contact matrix generation and normalization, calling of topological domains (TADs), as well as scoring and annotation of specific interactions using both published tools and our own. We have also embedded various tasks that perform quality assessment and visualization. HiC-bench is implemented as a data flow platform with an emphasis on reproducibility of analyses. Additionally, the user can readily perform parameter exploration and comparison of different methods (e.g. for TAD calling) in a combinatorial fashion that takes into account all desired parameter settings in each pipeline task. This unique feature facilitates the design and execution of complex benchmark studies that may involve combinations of multiple parameter/tool choices in each step. Users can add more tools and operations to our pipeline by creating appropriate wrapper scripts following our script template. Finally, HiC-bench can automatically create a comprehensive analysis report which allows the user to quickly inspect the quality of the datasets and easily browse the results of the analysis. HiC-bench is available as free open-source software on GitHub (https://github.com/NYU-BFX/pipeline-master) and Zenodo (Zenodo URL goes here). 
+HiC-bench is a configurable computational pipeline that allows comprehensive and reproducible analysis of Hi-C sequencing data. It has the following characteristics:
+
+- It performs complete Hi-C analysis starting with the alignment of reads (fastq files) and ending with
+the annotation of specific interactions, their visualization and enrichment analysis.
+
+- It is the first Hi-C pipeline that integrates TAD calling using published methods and our own
+algorithm.
+
+- It performs calculation of boundary scores
+
+- Every pipeline step is followed by summary statistics (when applicable) and visualization of the results.
+This allows quality control and facilitates troubleshooting.
+
+- It is fully expandable and customizable. Users can follow the included wrapper script template in order to 
+add new tools.
+
+HiC-bench performs alignment, filtering, contact matrix generation and normalization, calling of topological domains (TADs), as well as scoring and annotation of specific interactions using both published tools and our own. We have also embedded various tasks that perform quality assessment and visualization. HiC-bench is implemented as a data flow platform with an emphasis on reproducibility of analyses. Additionally, the user can readily perform parameter exploration and comparison of different methods (e.g. for TAD calling) in a combinatorial fashion that takes into account all desired parameter settings in each pipeline task. This unique feature facilitates the design and execution of complex benchmark studies that may involve combinations of multiple parameter/tool choices in each step. Users can add more tools and operations to our pipeline by creating appropriate wrapper scripts following our script template. Finally, HiC-bench can automatically create a comprehensive analysis report which allows the user to quickly inspect the quality of the datasets and easily browse the results of the analysis. HiC-bench is available as free open-source software on GitHub (https://github.com/NYU-BFX/pipeline-master) and Zenodo (Zenodo URL goes here). 
 
 #### How to run
 
