@@ -24,9 +24,9 @@ add new tools.
 
 	~/pipeline-master/code/code.main/pipeline-new-analysis <analysis type> /path/to/<project_name>
 
-where <analysis type> corresponds to a subdirectory from the pipelines directory.
+where `<analysis type>` corresponds to a subdirectory from the `pipelines` directory.
 
-Subsequent setup steps are detailed in the corresponding pipelines' README files.
+Subsequent setup steps are detailed in the corresponding README files.
 
 #### How to execute a new analysis
 
