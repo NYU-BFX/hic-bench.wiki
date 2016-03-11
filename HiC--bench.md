@@ -8,7 +8,7 @@ the annotation of specific interactions, their visualization and enrichment anal
 - It is the first Hi-C pipeline that integrates TAD calling using published methods and our own
 algorithm.
 
-- It performs calculation of boundary scores
+- It performs calculation of boundary scores using our own methods and existing ones.
 
 - Every pipeline step is followed by summary statistics (when applicable) and visualization of the results.
 This allows quality control and facilitates troubleshooting.
@@ -16,11 +16,22 @@ This allows quality control and facilitates troubleshooting.
 - It is fully expandable and customizable. Users can follow the included wrapper script template in order to 
 add new tools.
 
-HiC-bench performs alignment, filtering, contact matrix generation and normalization, calling of topological domains (TADs), as well as scoring and annotation of specific interactions using both published tools and our own. We have also embedded various tasks that perform quality assessment and visualization. HiC-bench is implemented as a data flow platform with an emphasis on reproducibility of analyses. Additionally, the user can readily perform parameter exploration and comparison of different methods (e.g. for TAD calling) in a combinatorial fashion that takes into account all desired parameter settings in each pipeline task. This unique feature facilitates the design and execution of complex benchmark studies that may involve combinations of multiple parameter/tool choices in each step. Users can add more tools and operations to our pipeline by creating appropriate wrapper scripts following our script template. Finally, HiC-bench can automatically create a comprehensive analysis report which allows the user to quickly inspect the quality of the datasets and easily browse the results of the analysis. HiC-bench is available as free open-source software on GitHub (https://github.com/NYU-BFX/pipeline-master) and Zenodo (Zenodo URL goes here). 
+- **It allows parameter exploration and comparison of different methods in a combinatorial fashion. This unique feature facilitates the design and execution of complex benchmark studies that may involve combinations of multiple parameter/tool choices in each step**
 
-#### How to run
+- **It has been built with reproducibility in mind. All parameter settings are automatically logged. HiC-bench creates a comprehensive analysis report which allows the user to quickly inspect the quality of the datasets and browse analysis results** 
+
+#### How to initialize a new analysis
 
 	This is a code block
+
+#### How to execute a new analysis
+
+                
+
+#### Software requirements
+
+The software listed here is required: bowtie2 aligner (**cite**), Python (2.7 or later) (along with Numpy, Scipy and Matplotlib libraries), R (3.0.2), GenomicTools (**cite**), various R packages (lattice, RColorBrewer, corrplot, reshape, gplots, preprocessCore, zoo, reshape2, plotrix, pastecs, boot, optparse, ggplot2, genlasso, igraph, Matrix, MASS, flsa, VennDiagram, futile.logger and plyr) and HiCPlotter (**cite**). More details on the versions of the packages can be found in the Manual (sessionInfo()). In addition, installation of mirnylib (https://bitbucket.org/mirnylab/mirnylib) Python library is required for matrix balancing based on IC (**cite**). The pipeline has been tested on a high-perfomance computing cluster based on Sun Grid Engine (SGE). The operating system used was Redhat Linux GNU (64 bit).
+
 
 #### Help
 
