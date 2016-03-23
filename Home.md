@@ -64,3 +64,7 @@ We are grateful to researchers who have performed the Hi-C experiments analyzed 
 2. Tsirigos A, Haiminen N, Bilal E, Utro F: GenomicTools: a computational platform for developing high-throughput analytics in genomics. Bioinformatics 2012, 28:282–283.
 3. Akdemir KC, Chin L: HiCPlotter integrates genomic data with interaction matrices. Genome Biol 2015, 16:1270–8.
 4. Imakaev M, Fudenberg G, McCord RP, Naumova N, Goloborodko A, Lajoie BR, Dekker J, Mirny LA: Iterative correction of Hi-C data reveals hallmarks of chromosome organization. Nat Meth 2012, 9:999–1003.
+
+#### Availability
+
+A pre-release is available on Zenodo: [![DOI](https://zenodo.org/badge/doi/10.5281/zenodo.47676.svg)](http://dx.doi.org/10.5281/zenodo.47676)
