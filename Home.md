@@ -18,7 +18,7 @@ add new tools.
 
 - **It allows parameter exploration and comparison of different methods in a combinatorial fashion. This unique feature facilitates the design and execution of complex benchmark studies that may involve combinations of multiple parameter/tool choices in each step**
 
-- **It has been built with reproducibility in mind. All parameter settings are automatically logged. HiC-bench creates a comprehensive analysis report which allows the user to quickly inspect the quality of the datasets and browse analysis results** 
+- **It has been built with reproducibility in mind. All parameter settings are automatically logged.** 
 
 #### How to initialize a new analysis
 
