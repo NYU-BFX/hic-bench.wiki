@@ -1,0 +1,1 @@
+We used the ChIP-seq capabilities of HiC-bench to analyze publicly available CTCF data. 
