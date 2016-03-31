@@ -1,4 +1,4 @@
-The ChIP-Seq pipeline component of HiC-Bench includes the ability to create an automated report of analysis results by creating a beamer style PDF slideshow presentation using R, knitr, and LaTeX. This feature uses special labels included in the 'run' files for each pipeline step to specify items to include in the report. The source code for the report is stored in the file 'report.Rnw' in the 'report' directory of the pipeline. Upon document compilation, the 'index.txt' file is parsed to find pipeline steps which are eligible for inclusion in the report (i.e. they are not commented out with a preceding '#' character in the document). For each included pipeline step, the corresponding 'run' file is parsed to find items listed for inclusion. Typical items include parameters used in the pipeline step execution, and relevant figures produced from the results. 
+The ChIP-Seq pipeline component of HiC-Bench includes the ability to create an automated report of analysis results by creating a beamer style PDF slideshow presentation using R, knitr, and LaTeX (using pdflatex). This feature uses special labels included in the 'run' files for each pipeline step to specify items to include in the report. The source code for the report is stored in the file 'report.Rnw' in the 'report' directory of the pipeline. Upon document compilation, the 'index.txt' file is parsed to find pipeline steps which are eligible for inclusion in the report (i.e. they are not commented out with a preceding '#' character in the document). For each included pipeline step, the corresponding 'run' file is parsed to find items listed for inclusion. Typical items include parameters used in the pipeline step execution, and relevant figures produced from the results. 
  
 An example of these labels can be seen below:
 
@@ -57,6 +57,16 @@ Due to the programmatic nature of report generation, it is important to note the
 
 ```
 
+Compilation of the report will require the `knit()` command in R's knitr package, and the `pdflatex` command on the command line. For example:
+
+```
+$ R
+> library("knitr")
+> knit("report.Rnw")
+> quit()
+$ pdflatex report.tex
+
+```
 
 ---
 
