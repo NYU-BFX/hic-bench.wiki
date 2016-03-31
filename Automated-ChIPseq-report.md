@@ -34,19 +34,28 @@ PROJECT-ID: Project_ID_ChIP-Seq
 
 PROJECT-ID-SHORT: ChIP-Seq_ID
 
-REPORT-AUTHOR: Stephen M. Kelly
+REPORT-AUTHOR: John Doe
 
-REPORT-AUTHOR-EMAIL: stephen.kelly@nyumc.org
+REPORT-AUTHOR-EMAIL: jdoe20@nyumc.org
 
 PI-NAME: Dr. X
 
 ```
 
 The following items are included:
-- `PROJECT-DIR: ` ; The path to the parent directory of the analysis, which also corresponds to the directory holding the 'project_info.txt' file
-- `PROJECT-ID: `
+- `PROJECT-DIR: ` ; The path to the parent directory of the analysis, which also corresponds to the directory holding the 'project_info.txt' file. 
+- `PROJECT-ID: ` ; The unique identifier used for the project, to be printed on the title slide.
+- `PROJECT-ID-SHORT: ` ; A very short ID to be printed in the sidebar of the presentation.
+- `REPORT-AUTHOR: ` ; The name of the author to be printed on the title slide.
+- `REPORT-AUTHOR-EMAIL: ` ; The email address to be printed on the title slide.
+- `PI-NAME: ` ; The name of the PI to be printed on the title slide.
 
-Due to the programmatic nature of report generation, it is important to note the syntax of these labels, which must be preserved for custom
+Due to the programmatic nature of report generation, it is important to note the syntax of these labels, which must be preserved when updating and customizing the report contents. In particular, note the trailing space after every `:` character, and the lack of a space between the `#` character and the label name in the run file (e.g. `#FIGURE: `). The `#FIGURE: ` and `#PARAMS: ` entries can take a list of files, which should be specified like this:
+
+```
+#FIGURE: figure1.pdf figure2.png figure3.jpg
+
+```
 
 
 ---
