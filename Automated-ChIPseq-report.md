@@ -43,8 +43,8 @@ PI-NAME: Dr. X
 ```
 
 The following items are included:
--`PROJECT-DIR: ` ; The path to the parent directory of the analysis, which also corresponds to the directory holding the 'project_info.txt' file
--`PROJECT-ID: `
+- `PROJECT-DIR: ` ; The path to the parent directory of the analysis, which also corresponds to the directory holding the 'project_info.txt' file
+- `PROJECT-ID: `
 
 Due to the programmatic nature of report generation, it is important to note the syntax of these labels, which must be preserved for custom
 
