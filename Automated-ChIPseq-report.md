@@ -60,10 +60,15 @@ Due to the programmatic nature of report generation, it is important to note the
 Compilation of the report will require the `knit()` command in R's knitr package, and the `pdflatex` command on the command line. For example:
 
 ```
-$ R
+$ # load R on the terminal
+$ R 
+> # load the knitr package
 > library("knitr")
+> # 'knit' the .Rnw file, this will create a .tex file as output
 > knit("report.Rnw")
+> # quit R and return to the shell
 > quit()
+$ # compile the .tex file with pdflatex
 $ pdflatex report.tex
 
 ```
