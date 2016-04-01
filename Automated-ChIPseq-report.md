@@ -75,7 +75,9 @@ $ pdflatex report.tex
 
 ```
 
-Remember that when compiling a LaTeX document from the command line, the final TeX compilation step must be repeated 2-3 times in order to complete the process; this is not an error, but an inherent part of the program. Alternatively, a version of Rstudio with the appropriate dependencies and directory access can be used for document compilation as well.
+Remember that when compiling a LaTeX document from the command line, the final TeX compilation step must be repeated 2-3 times in order to complete the process; this is not an error, but an inherent part of the program. 
+
+Alternatively, a version of Rstudio with the appropriate dependencies and directory access can be used for document compilation as well.
 ---
 
 We used the ChIP-seq capabilities of HiC-bench to analyze publicly available CTCF data. 
