@@ -68,11 +68,14 @@ $ R
 > knit("report.Rnw")
 > # quit R and return to the shell
 > quit()
-$ # compile the .tex file with pdflatex
+$ # compile the TeX file with pdflatex
+$ pdflatex report.tex
+$ # compile again to fill in the Table of Contents, page numbers, etc., in the document
 $ pdflatex report.tex
 
 ```
 
+Remember that when compiling a LaTeX document from the command line, the final TeX compilation step must be repeated 2-3 times in order to complete the process; this is not an error, but an inherent part of the program. 
 ---
 
 We used the ChIP-seq capabilities of HiC-bench to analyze publicly available CTCF data. 
