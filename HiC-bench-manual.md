@@ -1,0 +1,1 @@
+The HiC-bench manual is available [[https://github.com/NYU-BFX/hic-bench_documentation/blob/master/HiC-Bench_manual.pdf|here]].
