@@ -11,7 +11,7 @@ The following basic steps should be taken to create a custom pipeline step:
 - Edit the `run` file and add needed parameter files
 - Set pipeline parameters
 - Add a script in the `code` directory containing the commands needed to run the programs used in the
-pipeline step
+pipeline step (make sure to run `chmod +x` on it too).
 - Update the new pipeline step name and add it to the entries in the index.txt and as a symlink in the
 parent level of the analysis directory
 
