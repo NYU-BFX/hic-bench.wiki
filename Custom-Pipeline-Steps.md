@@ -12,7 +12,7 @@ The following basic steps should be taken to create a custom pipeline step:
 - Set pipeline parameters
 - Add a script in the `code` directory containing the commands needed to run the programs used in the
 pipeline step (make sure to run `chmod +x` on it too).
-- Update the new pipeline step name and add it to the entries in the index.txt and as a symlink in the
+- Update the new pipeline step name and add it to the entries in the `index.txt` and as a symlink in the
 parent level of the analysis directory
 
 # Example
@@ -355,4 +355,68 @@ source ./code/code.main/scripts-save-job-vars
 # done
 scripts-send2err "Done."
 
+```
+
+# Test Your Step
+
+You can test your pipeline step by running `./run` from the pipeline step directory. Be sure that you have made all `code` scripts executable by running `chmod +x` on them. 
+
+# Add Step to the Pipeline
+
+Once your pipeline step is complete, you can run it manually at any time by entering its directory and running `./run`. However, simply placing a new pipeline step in the `pipeline` directory will not cause it to be run automatically with the rest of the pipeline. You must take two further steps to ensure that that the new step will be run automatically. 
+
+First, you must add the pipeline step to the `index.txt` file:
+
+```
+SmithLab-ChIPSeq_2016-12-02/pipeline$ cat index.txt
+align
+align-stats
+
+fastqc
+qc
+
+peaks
+peaktable
+count_peaks
+
+matrices
+
+pca
+
+diffbind
+```
+
+Next, you must add a symlink to the pipeline step at the parent directory level. The symlink must follow the same format shown in other symlinks, and must place the step in the correct order in relation to its required inputs.
+
+```
+SmithLab-ChIPSeq_2016-12-02$ ln -s pipeline/count_peaks __03c-count_peaks
+
+SmithLab-ChIPSeq_2016-12-02$ ll
+total 515K
+drwxr-xr-x  7 kellys04   734 Dec  5 09:01 .
+drwxrwsr-x 10 at570      304 Dec  2 16:03 ..
+-rw-r--r--  1 kellys04   55K Dec  2 20:41 SmithLab-ChIPSeq_2016-12-02.e9109411
+-rw-r--r--  1 kellys04    84 Dec  2 16:33 SmithLab-ChIPSeq_2016-12-02.o9109411
+-rw-r-----  1 kellys04  3.3K Nov 30 11:18 README.md
+lrwxrwxrwx  1 kellys04    14 Mar 12  2016 __01a-align -> pipeline/align
+lrwxrwxrwx  1 kellys04    20 Mar 12  2016 __01b-align-stats -> pipeline/align-stats
+lrwxrwxrwx  1 kellys04    15 Apr  7  2016 __02a-fastqc -> pipeline/fastqc
+lrwxrwxrwx  1 kellys04    11 Apr  7  2016 __02b-qc -> pipeline/qc
+lrwxrwxrwx  1 kellys04    14 Mar 12  2016 __03a-peaks -> pipeline/peaks
+lrwxrwxrwx  1 kellys04    18 Mar 12  2016 __03b-peaktable -> pipeline/peaktable
+lrwxrwxrwx  1 kellys04    17 Mar 12  2016 __04a-matrices -> pipeline/matrices
+lrwxrwxrwx  1 kellys04    12 Mar 12  2016 __05a-pca -> pipeline/pca
+lrwxrwxrwx  1 kellys04    17 Jun  3  2016 __06a-diffbind -> pipeline/diffbind
+lrwxrwxrwx  1 kellys04    31 Dec  2 16:04 code -> code.repo/code.chipseq-standard
+lrwxrwxrwx  1 kellys04    14 Mar 12  2016 code.main -> code/code.main
+lrwxrwxrwx  1 kellys04    46 Dec  2 16:03 code.origin -> /ifs/home/kellys04/hic-bench/code/code.main/..
+drwxr-xr-x  6 kellys04   125 Jun  3  2016 code.repo
+lrwxrwxrwx  1 kellys04    81 Dec  2 16:04 data -> /ifs/home/kellys04/hic-bench/code/code.main/../../pipelines/chipseq-standard/data
+drwxr-xr-x  5 kellys04   250 Dec  2 16:33 inputs
+drwxr-xr-x 20 kellys04   608 Dec  5 20:48 pipeline
+-rw-r--r--  1 kellys04   295 Dec  5 09:01 project_info.txt
+drwxr-xr-x  2 kellys04    75 Jul 27 20:45 project_notes
+drwxr-xr-x  5 kellys04   637 Dec  5 21:27 report
+-rwxr-xr-x  1 kellys04   867 Apr  7  2016 run
+-rwxr-xr-x  1 kellys04   632 Apr  7  2016 run.dry
 ```
