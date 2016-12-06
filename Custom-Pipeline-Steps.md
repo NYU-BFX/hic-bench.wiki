@@ -9,7 +9,8 @@ The following basic steps should be taken to create a custom pipeline step:
 - Copy an existing step as a template
 - Set the input directories (’inpdirs’)
 - Edit the `run` file and add needed parameter files
-- Add a script in the code directory containing the commands needed to run the programs used in the
+- Set pipeline parameters
+- Add a script in the `code` directory containing the commands needed to run the programs used in the
 pipeline step
 - Update the new pipeline step name and add it to the entries in the index.txt and as a symlink in the
 parent level of the analysis directory
@@ -172,7 +173,7 @@ Threads and memory requirements to pass to `qsub`. Alternate notations include `
 set resources = 1
 ```
 
-This sets the command to be run for the pipeline step
+This sets the command to be run for the pipeline step. Note that this script references the `code` script to be set later, in this case `./code/chipseq-count_peaks.tcsh`
 ```
 set cmd = "./code/code.main/scripts-qsub-wrapper $resources ./code/chipseq-$op.tcsh"
 ```
@@ -249,4 +250,109 @@ set extsize = `echo $extsize | tools-vectors m -n 0`
 set macs_params = "--nomodel --extsize=$extsize"
 set use_input = 'true'
 set annot_params = "annotate2 -i --upstream-dist 100000 --downstream-dist 100000 --proximal-dist 1000 $genome_dir/gene-name.bed"
+```
+
+# Pipeline Step `code` Script
+
+A tcsh script should be placed in the `code` directory, to be run by the `run` script. It should have the same naming scheme as other scripts in the directory, using the pipeline step `op` operation ID (pipeline step directory name) as the script name:
+
+```
+SmithLab-ChIPSeq_2016-12-02/pipeline/count_peaks$ ll code/
+total 891K
+drwxr-xr-x 3 kellys04  1.4K Dec  5 20:51 .
+drwxr-xr-x 6 kellys04   125 Jun  3  2016 ..
+-rwxr-x--- 1 kellys04  3.3K Dec  5 21:19 chipseq-count_peaks.sh
+-rwxr-x--- 1 kellys04  1.4K Dec  5 21:10 chipseq-count_peaks.tcsh
+```
+If you prefer to write your scripts in another shell (e.g. bash) or another language (Python, R), you can use the tcsh script as a wrapper for these scripts instead of performing your analysis directly within the tcsh script. In this case, the tcsh script `chipseq-count_peaks.tcsh` is being used as a wrapper for `chipseq-count_peaks.sh`. 
+
+## `code` Script Contents
+
+The `code` script receives arguments passed to it from the `run` script. A basic tcsh `code` script will look like this:
+
+Script header
+```
+#!/bin/tcsh
+source ./code/code.main/custom-tcshrc     # shell settings
+
+##
+## USAGE: chipseq-count_peaks.tcsh OUTPUT-DIR PARAM-SCRIPT BRANCH [OBJECTS]
+##
+```
+
+- `OUTPUT-DIR` : path to the output directory, generally set as the `results` directory followed by the complete pipeline analysis branch. Example: `results/count_peaks.standard/peaks.by_sample.macs_broad/align.by_sample.bowtie2/all-samples` 
+
+- `PARAM-SCRIPT` : Path to the params script to be used in the pipeline step. Example: `params/params.standard.tcsh`
+
+- `BRANCH` : The pipeline analysis input branch being used in the given iteration of the script. Example: `inpdirs/peaks/results/peaks.by_sample.macs_broad/align.by_sample.bowtie2`
+
+- [OBJECTS] : The ID's of the samples to be processed. These correspond to the final directories in the input branch path. Example: `CELLLINE_H3K4me3_1 CELLLINE_H3K4me3_2 CELLLINE_H3K27AC_1 CELLLINE_H3K27AC_2 CELLLINE_CONTROL_1 CELLLINE_CONTROL_2`
+
+The full path to an input file would look like this:
+
+`<BRANCH>/<OBJECT>/input_file.txt`
+
+The full path to an output file would look like this:
+
+`<OUTPUT-DIR>/output_file.txt`
+
+This step processes the script arguments and sets up the output directories. 
+```
+# process command-line inputs and sets parameters.
+if (($#argv < 3) || ($#argv > 4)) then
+  grep '^##' $0 | scripts-send2err
+  exit 1
+endif
+
+# inputs
+set outdir = $1
+set params = $2
+set branch = $3
+set objects = ($4)
+
+# if samples is empty, use all objects in the branch
+if ("$objects" == "") set objects = `cd $branch; ls -1d *`
+
+# read variables from input branch
+source ./code/code.main/scripts-read-job-vars $branch "$objects" "genome genome_dir"
+
+# run parameter script
+scripts-send2err "Setting parameters..."
+source $params
+
+# create path
+scripts-create-path $outdir/
+
+
+# -------------------------------------
+# -----  MAIN CODE BELOW --------------
+# -------------------------------------
+```
+
+This is where you can place your pipeline step code. It is also a good place to put some verbose argument checking while you debug your pipeline step. In this case, we are just `echo`ing out the input arguments, and then passing them to our bash script. 
+
+```
+echo "outdir is $outdir"
+echo "params is $params"
+echo "branch is $branch" # input directory
+echo "objects is $objects" # samples to be processed
+
+
+./code/chipseq-count_peaks.sh "$outdir" "$branch"
+
+```
+
+This step performs some clean-up operations. 
+
+```
+# -------------------------------------
+# -----  MAIN CODE ABOVE --------------
+# -------------------------------------
+
+# save variables
+source ./code/code.main/scripts-save-job-vars
+
+# done
+scripts-send2err "Done."
+
 ```
