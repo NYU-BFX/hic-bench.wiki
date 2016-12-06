@@ -91,7 +91,7 @@ lrwxrwxrwx 1 kellys04   11 Dec  5 20:49 peaks -> ../../peaks
  ```
 ## Edit `run` Script
 
-The `run` script, located in the parent pipeline step directory, is used to run the individual pipeline step. Next we will show what the edited `run` script looks like for this step, with additional markup for explanation. 
+The `run` script, located in the parent pipeline step directory, acts like a wrapper to bring together all the components needed to run the individual pipeline step. Next we will show what the edited `run` script looks like for this step, with additional markup for explanation. 
 
 The `run` script location:
 
