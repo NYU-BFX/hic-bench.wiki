@@ -89,7 +89,7 @@ drwxr-x--- 6 kellys04  193 Dec  5 21:19 ..
 lrwxrwxrwx 1 kellys04   11 Dec  5 20:49 peaks -> ../../peaks
 
  ```
-## Edit ’run’ Script
+## Edit `run` Script
 
 The `run` script, located in the parent pipeline step directory, is used to run the individual pipeline step. Next we will show what the edited `run` script looks like for this step, with additional markup for explanation. 
 
@@ -102,5 +102,86 @@ total 106K
 -rwxr-x---  1 kellys04  1.2K Dec  5 21:20 run
 ```
 
+### `run` Script Contents
 
+The script header:
+
+```
+#!/bin/tcsh
+source ./code/code.main/custom-tcshrc      # customize shell environment
+
+##
+## USAGE: run [--dry-run]
+##
+```
+
+Special descriptive tags for use in analysis report generation. 
+- `TITLE` : the title of the pipeline step, to be displayed in the report sidebar and section header
+- `DESCRIPTION` : pipeline step description, to be displayed in the first page of the section in the report
+- `FIGURE` : a figure to be included in the report, this should correspond to the filename of either a PDF or PNG file that is output in the `results` directory after pipeline step completion
+- `SHEET` : a flat table file to be displayed in the pipeline step section of the report
+
+
+```
+#TITLE: Count Peaks
+#DESCRIPTION: Counts the number of peaks per sample
+#FIGURE: peaks_count_barplots.pdf
+#SHEET:
+```
+Script command line argument parsing; the `run` script never takes arguments.
+
+```
+# process command-line inputs
+if ($#argv > 1) then
+  grep '^##' $0 | scripts-send2err
+  exit 1
+endif
+
+set opt = "$1"
+```
+
+The 'operation' name e.g. pipeline step name ID. This must be the same name as the directory name of the pipeline step.
+```
+set op = count_peaks
+```
+
+The input directories to use. If you have set multiple input directories, you can specify which to use here.
+```
+set inpdirs = "inpdirs/*"
+```
+
+Filter to use on the branches for inclusion in the step. In this case, only branches from the results in the input directory that match the naming pattern given will be used in the pipeline step.
+
+```
+set filter = "*peaks.by_sample*"
+```
+
+The name of the results directory to be created. Its best not to change this
+```
+set results = results
+```
+
+This part of the script sets up the results directory.
+```
+scripts-create-path $results/
+scripts-send2err "=== Operation = $op ============="
+```
+
+Threads and memory requirements to pass to `qsub`. Alternate notations include `8-16` for a range of threads, and `8,20G` to specify both thread and memory requirements.
+```
+set resources = 1
+```
+
+This sets the command to be run for the pipeline step
+```
+set cmd = "./code/code.main/scripts-qsub-wrapper $resources ./code/chipseq-$op.tcsh"
+```
+
+This runs the pipeline step, using the pipeline branch explorer script, and applies the criteria we have set so far.
+```
+Rscript ./code/code.main/pipeline-master-explorer.r -v -F "$filter" "$cmd" $results/$op "params/params.*.tcsh" "$inpdirs" "" "*" 1
+
+# run and wait until done!
+if ("$opt" != "--dry-run") scripts-submit-jobs ./$results/.db/run
+```
 
