@@ -8,7 +8,7 @@ The following basic steps should be taken to create a custom pipeline step:
 
 - Copy an existing step as a template
 - Set the input directories (’inpdirs’)
-- Edit the ’run’ file and add needed parameter files
+- Edit the `run` file and add needed parameter files
 - Add a script in the code directory containing the commands needed to run the programs used in the
 pipeline step
 - Update the new pipeline step name and add it to the entries in the index.txt and as a symlink in the
@@ -16,7 +16,7 @@ parent level of the analysis directory
 
 # Example
 
-In this example, we will create a pipeline step that generates a plot displaying the number of peaks per sample. 
+In this example, we will create a pipeline step within a currently existing analysis project. This new pipeline step will generate a plot displaying the number of peaks per sample. 
 
 ## Copying existing step
 
@@ -52,7 +52,7 @@ drwxr-xr-x  5  168 Dec  2 19:13 fastqc
 
 ## Set input directories
 
-We need to make a symlink to the directory from which to gather input files, and remove links to directories that will not be used. 
+We need to make a symlink in the `inpdirs` directory to the directory from which to gather input files, and remove links to directories that will not be used. 
 
 ```
 SmithLab-ChIPSeq_2016-12-02/pipeline$ cd count_peaks/
@@ -89,4 +89,18 @@ drwxr-x--- 6 kellys04  193 Dec  5 21:19 ..
 lrwxrwxrwx 1 kellys04   11 Dec  5 20:49 peaks -> ../../peaks
 
  ```
+## Edit ’run’ Script
+
+The `run` script, located in the parent pipeline step directory, is used to run the individual pipeline step. Next we will show what the edited `run` script looks like for this step, with additional markup for explanation. 
+
+The `run` script location:
+
+```
+SmithLab-ChIPSeq_2016-12-02/pipeline/count_peaks$ ll
+total 106K
+...
+-rwxr-x---  1 kellys04  1.2K Dec  5 21:20 run
+```
+
+
 
