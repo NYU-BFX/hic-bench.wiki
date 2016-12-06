@@ -185,3 +185,68 @@ Rscript ./code/code.main/pipeline-master-explorer.r -v -F "$filter" "$cmd" $resu
 if ("$opt" != "--dry-run") scripts-submit-jobs ./$results/.db/run
 ```
 
+# Set Parameters
+
+The `params` files are used to hold program-specific parameters to be run. Multiple `params` files can be used to run a pipeline step repeatedly with different sets of parameters. This allows for parameter exploration during analysis. The default `params` are set like this:
+
+```
+SmithLab-ChIPSeq_2016-12-02/pipeline/count_peaks$ ll params/
+total 62K
+drwxr-x--- 2 kellys04   38 Dec  5 20:48 .
+drwxr-x--- 7 kellys04  214 Dec  6 10:13 ..
+-rw-r----- 1 kellys04   50 Dec  5 20:48 params.standard.tcsh
+
+SmithLab-ChIPSeq_2016-12-02/pipeline/count_peaks$ cat params/params.standard.tcsh
+#!/bin/tcsh
+
+source ./inputs/params/params.tcsh
+```
+In this basic example, no program specific parameters are set, and only the pipeline-specific parameters are used. All environment variables set in the `params.*.tcsh` files will be made available by subsequent tcsh scripts used in the pipeline step. For examples on how to set program specific parameters, see the default MACS peak calling pipeline step:
+
+```
+SmithLab-ChIPSeq_2016-12-02/pipeline/peaks$ ll params/
+total 113K
+drwxr-xr-x 2 kellys04  113 Jul 19 10:53 .
+drwxr-xr-x 6 kellys04  193 Dec  2 19:57 ..
+-rwxr-x--- 1 kellys04  528 Jul 19 10:53 params.macs_broad.tcsh
+-rwxr-x--- 1 kellys04  520 Jul 19 10:53 params.macs_narrow.tcsh
+
+```
+
+```
+SmithLab-ChIPSeq_2016-12-02/pipeline/peaks$ cat params/params.macs_broad.tcsh
+#!/bin/tcsh
+
+source ./inputs/params/params.tcsh
+
+module unload gcc
+module unload python
+# macs now part of python module
+# module load macs/2.0.10.20131216
+module load python/2.7.3
+
+set extsize = `./code/read-sample-sheet.tcsh $sheet "$objects" fragmentation-size`
+set extsize = `echo $extsize | tools-vectors m -n 0`
+set macs_params = "--broad --nomodel --extsize=$extsize"
+set use_input = 'true'
+set annot_params = "annotate2 -i --upstream-dist 100000 --downstream-dist 100000 --proximal-dist 1000 $genome_dir/gene-name.bed"
+```
+
+```
+SmithLab-ChIPSeq_2016-12-02/pipeline/peaks$ cat params/params.macs_narrow.tcsh
+#!/bin/tcsh
+
+source ./inputs/params/params.tcsh
+
+module unload gcc
+module unload python
+# macs now part of python module
+# module load macs/2.0.10.20131216
+module load python/2.7.3
+
+set extsize = `./code/read-sample-sheet.tcsh $sheet "$objects" fragmentation-size`
+set extsize = `echo $extsize | tools-vectors m -n 0`
+set macs_params = "--nomodel --extsize=$extsize"
+set use_input = 'true'
+set annot_params = "annotate2 -i --upstream-dist 100000 --downstream-dist 100000 --proximal-dist 1000 $genome_dir/gene-name.bed"
+```
