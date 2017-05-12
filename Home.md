@@ -68,3 +68,7 @@ We are grateful to researchers who have performed the Hi-C experiments analyzed 
 #### Availability
 
 A pre-release is available on Zenodo: [![DOI](https://zenodo.org/badge/doi/10.5281/zenodo.47676.svg)](http://dx.doi.org/10.5281/zenodo.47676)
+
+#### Availability of "data" directory
+The "data" directory containing genes, fragments (with different restriction enzymes), areas to be excluded from downstream analysis etc. can be downloaded from here: https://goo.gl/741FSS (md5sum: 0b7ab3c0e2c3d56491d8befddef6c2c3)
+
