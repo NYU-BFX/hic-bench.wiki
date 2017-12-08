@@ -22,18 +22,23 @@ add new tools.
 
 #### How to initialize a new analysis
 
-	~/pipeline-master/code/code.main/pipeline-new-analysis <analysis type> /path/to/<project_name>
+Clone the repository:
+     git clone --depth 1 https://github.com/NYU-BFX/hic-bench.git
 
-where `<analysis type>` corresponds to a subdirectory from the `pipelines` directory.
+Choose a pipeline directory:
+    cd hic-bench/pipelines/hicseq-standard
 
-Subsequent setup steps are detailed in the corresponding README files.
+Setup input fastq directories:
+    mkdir inputs/fastq
+    cd inputs/fastq
+    <create one directory per sample and populate with corresponding fastq files>
 
-#### How to execute a new analysis
+Create sample sheet in the "inputs" directory:
+    cd inputs
+    ./code/create-sample-sheet.tcsh
 
-      ~/pipeline-master/code/code.main/pipeline-execute <project name> <E-mail address>
-
-where `<project name>` is a meaningful name for the current analysis (e.g hicseq-IMR90-03112016) and `<E-mail address>`
-the e-mail address where the user wants to receive a notification when the job is complete. 
+Execute the pipeline from the main pipeline directory (hic-bench/pipelines/hicseq-standard):
+    ./run
                 
 #### Software requirements
 
