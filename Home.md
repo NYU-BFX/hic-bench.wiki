@@ -38,7 +38,7 @@ Setup input fastq directories:
 
 Create sample sheet in the "inputs" directory:
 
-    cd inputs
+    cd ../inputs
     ./code/create-sample-sheet.tcsh
 
 Execute the pipeline from the main pipeline directory (hic-bench/pipelines/hicseq-standard):
