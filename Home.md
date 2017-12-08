@@ -23,21 +23,26 @@ add new tools.
 #### How to initialize a new analysis
 
 Clone the repository:
+
      git clone --depth 1 https://github.com/NYU-BFX/hic-bench.git
 
 Choose a pipeline directory:
+
     cd hic-bench/pipelines/hicseq-standard
 
 Setup input fastq directories:
+
     mkdir inputs/fastq
     cd inputs/fastq
     <create one directory per sample and populate with corresponding fastq files>
 
 Create sample sheet in the "inputs" directory:
+
     cd inputs
     ./code/create-sample-sheet.tcsh
 
 Execute the pipeline from the main pipeline directory (hic-bench/pipelines/hicseq-standard):
+
     ./run
                 
 #### Software requirements
