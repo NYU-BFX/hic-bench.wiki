@@ -20,7 +20,7 @@ add new tools.
 
 - **It has been built with reproducibility in mind. All parameter settings are automatically logged.** 
 
-#### How to initialize a new analysis
+#### How to set up and run a pipeline
 
 Clone the repository:
 
