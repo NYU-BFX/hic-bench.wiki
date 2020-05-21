@@ -47,7 +47,7 @@ Execute the pipeline from the main pipeline directory (hic-bench/pipelines/hicse
                 
 #### Software requirements
 
-The software listed here is required: bowtie2 aligner (1), Python (2.7 or later) (along with Numpy, Scipy and Matplotlib libraries), R (3.0.2), GenomicTools (2), various R packages (lattice, RColorBrewer, corrplot, reshape, gplots, preprocessCore, zoo, reshape2, plotrix, pastecs, boot, optparse, ggplot2, genlasso, igraph, Matrix, MASS, flsa, VennDiagram, futile.logger and plyr) and HiCPlotter (3). More details on the versions of the packages can be found in the Manual (sessionInfo()). In addition, installation of mirnylib (https://bitbucket.org/mirnylab/mirnylib) Python library is required for matrix balancing based on IC (4). The pipeline has been tested on a high-perfomance computing cluster based on Sun Grid Engine (SGE). The operating system used was Redhat Linux GNU (64 bit).
+The software listed here is required: bowtie2 aligner (1), Python (2.7 or later) (along with Numpy, Scipy and Matplotlib libraries), R (3.0.2), GenomicTools (2), various R packages (lattice, RColorBrewer, corrplot, reshape, gplots, preprocessCore, zoo, reshape2, plotrix, pastecs, boot, optparse, ggplot2, genlasso, igraph, Matrix, MASS, flsa, VennDiagram, futile.logger and plyr) and HiCPlotter (3). More details on the versions of the packages can be found in the Manual (sessionInfo()). In addition, installation of mirnylib (https://github.com/mirnylab/mirnylib-legacy) Python library is required for matrix balancing based on IC (4). The pipeline has been tested on a high-perfomance computing cluster based on Sun Grid Engine (SGE). The operating system used was Redhat Linux GNU (64 bit).
 
 
 #### Help
@@ -80,6 +80,6 @@ We are grateful to researchers who have performed the Hi-C experiments analyzed 
 A pre-release is available on Zenodo: [![DOI](https://zenodo.org/badge/doi/10.5281/zenodo.47676.svg)](http://dx.doi.org/10.5281/zenodo.47676)
 
 #### Availability of "data" directory and precompiled binaries
-The "data" directory containing genes, fragments (with different restriction enzymes), areas to be excluded from downstream analysis etc. can be downloaded from here: https://goo.gl/741FSS (md5sum: 0b7ab3c0e2c3d56491d8befddef6c2c3). We also provide precompiled binaries that the users can download from here: http://goo.gl/95suZd (md5sum: d90f3835dc5a12631a1a28c012281b48).
+The "data" directory containing genes, fragments (with different restriction enzymes), areas to be excluded from downstream analysis etc. can be downloaded from here: https://bit.ly/data-repo. We also provide precompiled binaries that the users can download from here: https://bit.ly/cbinaries.
 
 
