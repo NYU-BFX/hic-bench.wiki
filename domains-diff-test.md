@@ -13,6 +13,7 @@ b) Decompress the test data:
 c) run the analysis:
 
 `cd domains-diff-test`
+
 `./run.sh PARAMS/params-test.sh`
 
 ## Run the pipeline using your data. 
