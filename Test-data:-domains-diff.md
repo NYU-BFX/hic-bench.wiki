@@ -1,4 +1,4 @@
-# INSTRUCTIONS
+# Instructions
 
 ## Run the pipeline using a test data set from _Mayilaadumveettil et al., 2020_.
 
