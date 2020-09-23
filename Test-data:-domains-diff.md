@@ -31,7 +31,7 @@ Note:
 
 This pipeline requires hic contact matrices in the same format used by HiC-Bench. You can check this format in the test data provided in TEST/matrix-ic/. The matrix files must be named like in 'matrix.chr1.tsv', one file per chromosome.
 
-In the first step this pipeline identifies common tads that are present in both samples according to the criteria specified in the params file. For this, it requires 2 bed files with the tad coordinates for each sample. If you want to focus the analysis on a custom set of tads you must set the <domains1> and <domains2> parameters for the same bed file. For example, you might want to perform the analysis on all the tads identified in the control/reference sample or separately on the tads identified on each sample.
+In the first step this pipeline identifies common tads that are present in both samples according to the criteria specified in the params file. It requires 2 bed files with the tad coordinates for each sample. If you want to focus the analysis on a custom set of tads you must set the <domains1> and <domains2> parameters for the same bed file. For example, you might want to perform the analysis on all the tads identified in the control/reference sample or separately on the tads identified on each sample.
 
 ## Output
 
@@ -39,7 +39,7 @@ The pipeline produces results_*.tsv files with the differential tad activity met
 
 Test data example:
 
-In this dataset we compare the tad activity changes in a mESC cell line after depletion of the endogenous CTCF (B.I) using a degron system agains a wild type mESC with normal CTCF expression (B.UI):
+In this dataset we compare the tad activity changes in a mESC cell line after depletion of the endogenous CTCF (B.I) using a degron system against a wild type mESC with normal CTCF expression (B.UI):
 
 Boxplot:
 
@@ -51,3 +51,8 @@ Volcano plot:
 Scatter plot:
 
 ![final_results_scatter_meanTadActivity](https://user-images.githubusercontent.com/28984720/93962930-ee329400-fd29-11ea-92ce-31f86bcb3c17.png)
+
+
+## References
+
+Nishana, M., Ha, C., Rodriguez-Hernaez, J. et al. Defining the relative and combined contribution of CTCF and CTCFL to genomic regulation. Genome Biol 21, 108 (2020). https://doi.org/10.1186/s13059-020-02024-0
