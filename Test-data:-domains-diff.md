@@ -18,11 +18,11 @@ c) run the analysis:
 
 ## Run the pipeline using custom data. 
 
-1) Follow steps a) and b)
+1. Follow steps a) and b)
 
-2) Create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and then edit the parameters. You only have to edit the 'input variables' to set the contact matrix and domains directories/files and the matrix resolution used. You can leave the 'custom' and 'annotation' parameters as it is set in the example file. 
+2. Create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and then edit the parameters. You only have to edit the 'input variables' to set the contact matrix and domains directories/files and the matrix resolution used. You can leave the 'custom' and 'annotation' parameters as it is set in the example file. 
 
-3) Run the analysis:
+3. Run the analysis:
 
 `./run.sh <CUSTOM-PARAMS-FILE>`
 
