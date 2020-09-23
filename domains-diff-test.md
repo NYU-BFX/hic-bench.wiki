@@ -16,7 +16,7 @@ c) run the analysis:
 
 `./run.sh PARAMS/params-test.sh`
 
-## Run the pipeline using your data. 
+## Run the pipeline using custom data. 
 
 1) Follow steps a) and b)
 
