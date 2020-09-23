@@ -20,7 +20,7 @@ c) run the analysis:
 
 1) Follow steps a) and b)
 
-2) Create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and edit the parameters variables.
+2) Create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and then edit the parameters.
 
 3) Run the analysis:
 
