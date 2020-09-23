@@ -35,9 +35,11 @@ In the first step this pipeline identifies common tads that are present in both 
 
 ## Output
 
-The pipeline produces results_*.tsv files with the differential tad activity metrics. It includes gene annotation for every TAD and boxplots, volcano plots and scatter plots.
+The pipeline produces results_*.tsv files with the differential tad activity metrics and gene annotation for every TAD. The pipeline generates boxplots, volcano plots and scatter plots. 
 
-Following you can see the plots produced in the test data. In this dataset we compare the tad activity changes in a mESC cell line after depletion of the CTCF gene (B.I) against a wild type mESC with normal expression of the CTCF protein (B.UI):
+Test data example:
+
+In this dataset we compare the tad activity changes in a mESC cell line after depletion of the endogenous CTCF (B.I) using a degron system agains a wild type mESC with normal CTCF expression (B.UI):
 
 Boxplot:
 
