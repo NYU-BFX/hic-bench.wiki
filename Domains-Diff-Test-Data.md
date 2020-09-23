@@ -31,7 +31,7 @@ Note:
 
 This pipeline requires hic contact matrices in the same format used by HiC-Bench. You can check this format in the test data provided in TEST/matrix-ic/. The matrix files must be named like in 'matrix.chr1.tsv', one file per chromosome.
 
-In the first step this pipeline identifies common tads that are present in both samples according to the criteria specified in the params file. For this, it requires bed files with the TAD coordinates for each sample. This is if you want to perform the analysis on the common tads. If you want to focus the analysis in a custom set of tads you must set the <domains1> and <domains2> parameters for the same bed file. For example, you might want to perform the analysis on all the tads identified in the control/reference sample or on each sample's tads separately. 
+In the first step this pipeline identifies common tads that are present in both samples according to the criteria specified in the params file. For this, it requires 2 bed files with the TAD coordinates for each sample. This is if you want to perform the analysis on the common tads. If you want to focus the analysis in a custom set of tads you must set the <domains1> and <domains2> parameters for the same bed file. For example, you might want to perform the analysis on all the tads identified in the control/reference sample or on each sample's tads separately. 
 
 ## Output
 
