@@ -20,7 +20,7 @@ c) run the analysis:
 
 1. Follow steps a) and b)
 
-2. Create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and then edit the parameters. Edit the 'input variables' and 'annotation parameters' to set the contact matrix, domains directories/files, the matrix resolution and the annotation files. We provide the annotation files for mm10, hg19 and hg38 in DATA/annotation/. 
+2. Create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and then edit the parameters. Edit the 'input variables' and 'annotation parameters' to set the contact matrix, domains directories/files, the matrix resolution and the annotation files. We provide the annotation files for mm10, hg19 and hg38 in DATA/annotation/. We use cpm normalization in the test set but you can also use distance normalization (distnorm).
 
 3. Run the analysis:
 
