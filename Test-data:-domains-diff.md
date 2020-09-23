@@ -39,7 +39,7 @@ The pipeline produces results_*.tsv files with the differential tad activity met
 
 Test data example:
 
-In this dataset we compare the tad activity changes in a mESC cell line after depletion of the endogenous CTCF (B.I) using a degron system against a wild type mESC with normal CTCF expression (B.UI):
+We use hic data sets from the _Mayilaadumveettil et al., 2020_ work to compare the tad activity changes in a mESC cell line after depletion of the endogenous CTCF (B.I) (CTCF degron system) against a wild type mESC cell line with normal CTCF activity (B.UI):
 
 Boxplot:
 
