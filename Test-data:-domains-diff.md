@@ -20,7 +20,7 @@ c) run the analysis:
 
 1. Follow steps a) and b)
 
-2. Create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and then edit the parameters. Edit the 'input variables' and 'annotation parameters' to set the contact matrix, domains directories/files, the matrix resolution and the annotation files. We provide the annotation files for mm10, h19 and hg38 in DATA/annotation/. 
+2. Create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and then edit the parameters. Edit the 'input variables' and 'annotation parameters' to set the contact matrix, domains directories/files, the matrix resolution and the annotation files. We provide the annotation files for mm10, hg19 and hg38 in DATA/annotation/. 
 
 3. Run the analysis:
 
@@ -31,7 +31,7 @@ Note:
 
 This pipeline requires hic contact matrices in the same format used by HiC-Bench. You can check this format in the test data provided in TEST/matrix-ic/. The matrix files must be named like in 'matrix.chr1.tsv', one file per chromosome.
 
-In the first step this pipeline identifies common tads that are present in both samples according to the criteria specified in the params file. It requires 2 bed files with the tad coordinates for each sample. If you want to focus the analysis on a custom set of tads you must set the `<domains1>` and `<domains2>` parameters for the same bed file. For example, you might want to perform the analysis on all the tads identified in the control/reference sample or separately on the tads identified on each sample.
+In the first step this pipeline identifies common tads that are present in both samples according to the criteria specified in the params file. It requires one bed files per sample with the tad coordinates. If you want to focus the analysis on a custom set of tads you must set the `<domains1>` and `<domains2>` parameters for the same bed file containing the custom tads. For example, you might want to perform the analysis on all the tads identified in the control/reference sample or separately on the tads identified on each sample.
 
 ## Output
 
