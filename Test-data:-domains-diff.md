@@ -2,11 +2,11 @@
 
 ## Run the pipeline using a test data set from _Mayilaadumveettil et al., 2020_.
 
-a) download the test data manually from https://bit.ly/domainsDiffTest or:
+a) Download the test data manually from https://bit.ly/domainsDiffTest or:
 
 `wget https://bit.ly/domainsDiffTest`
 
-b) decompress the test data:
+b) Decompress the test data:
 
 `tar xvzf domains-diff-test.tar.gz`
 
@@ -18,11 +18,11 @@ c) run the analysis:
 
 ## Run the pipeline using custom data. 
 
-1) follow steps a) and b)
+1) Follow steps a) and b)
 
-2) create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and then edit the parameters. You only have to edit the 'input variables' to set the contact matrix and domains directories/files and the matrix resolution used. You can leave the 'custom' and 'annotation' parameters as it is set in the example file. 
+2) Create a custom params file in the PARAMS/ directory. You can create a copy of the test params file provided in PARAMS/ (params-test.sh) and then edit the parameters. You only have to edit the 'input variables' to set the contact matrix and domains directories/files and the matrix resolution used. You can leave the 'custom' and 'annotation' parameters as it is set in the example file. 
 
-3) run the analysis:
+3) Run the analysis:
 
 `./run.sh <CUSTOM-PARAMS-FILE>`
 
