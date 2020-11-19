@@ -12,7 +12,8 @@ cd hic-bench/pipelines/hicseq-standard/inputs/
 mkdir fastq
 
 ### ii) Create directories for every sample/replicate
-format recommended: **<cellType>-<treatment>-<enzyme>-<replicate>**  
+format recommended: **celltype-treatment-enzyme-replicate**
+
 this directory format will help fill the sample sheet correctly without further modifications
 
 mkdir ES-untreated-Arima-rep1 ES-untreated-Arima-rep2
