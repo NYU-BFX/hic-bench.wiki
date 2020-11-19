@@ -12,14 +12,14 @@ module load git
 `mkdir fastq`
 
 ### ii) Create directories for every sample/replicate
-format recommended: **celltype-treatment-enzyme-replicate**
+Format recommended: **celltype-treatment-enzyme-replicate**
 
-this directory format will help fill the sample sheet correctly without further modifications
+This directory format will help fill the sample sheet correctly without further modifications.
 
 `mkdir ES-untreated-Arima-rep1 ES-untreated-Arima-rep2`
 
 ### iii) Populate the sample directories with the fastq files
-Here we create symlinks to avoid copying multiple heavy files
+Here we create symlinks to avoid copying multiple heavy files.
 
 `ln -sn /gpfs/data/courses/bmscga2604/chromatin_organization/HiC/ES_rep1/ES-HiC-Arima_1_* ES-untreated-Arima-rep1/`
 
