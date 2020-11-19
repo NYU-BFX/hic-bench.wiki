@@ -31,7 +31,7 @@ Here we create symlinks to avoid copying multiple heavy files
 
 cd ..
 
-`./create-sample-sheet.tcsh mm10`	# the only argument needed is the genome-build you want to use (e.g: hg19)
+`./create-sample-sheet.tcsh mm10`	# the only argument needed is the genome-build you want to use (e.g. hg19)
 
 ## 4) Check that the sample sheet is correct. Edit it manually if needed.
 
