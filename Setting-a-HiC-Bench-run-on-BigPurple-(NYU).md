@@ -1,29 +1,29 @@
 ## 1) Download and install HiC-Bench
 module load git
 
-git clone --depth 1 https://github.com/NYU-BFX/hic-bench.git
+`git clone --depth 1 https://github.com/NYU-BFX/hic-bench.git`
 
 ## 2) Make sample directories
 
 ### i) First make a 'fastq' directory in 'hic-bench/pipelines/hicseq-standard/inputs/'
 
-cd hic-bench/pipelines/hicseq-standard/inputs/
+`cd hic-bench/pipelines/hicseq-standard/inputs/`
 
-mkdir fastq
+`mkdir fastq`
 
 ### ii) Create directories for every sample/replicate
 format recommended: **celltype-treatment-enzyme-replicate**
 
 this directory format will help fill the sample sheet correctly without further modifications
 
-mkdir ES-untreated-Arima-rep1 ES-untreated-Arima-rep2
+`mkdir ES-untreated-Arima-rep1 ES-untreated-Arima-rep2`
 
 ### iii) Populate the sample directories with the fastq files
 Here we create symlinks to avoid copying multiple heavy files
 
-ln -sn /gpfs/data/courses/bmscga2604/chromatin_organization/HiC/ES_rep1/ES-HiC-Arima_1_* ES-untreated-Arima-rep1/
+`ln -sn /gpfs/data/courses/bmscga2604/chromatin_organization/HiC/ES_rep1/ES-HiC-Arima_1_* ES-untreated-Arima-rep1/`
 
-ln -sn /gpfs/data/courses/bmscga2604/chromatin_organization/HiC/ES_rep2/ES-HiC-Arima_2_* ES-untreated-Arima-rep2/
+`ln -sn /gpfs/data/courses/bmscga2604/chromatin_organization/HiC/ES_rep2/ES-HiC-Arima_2_* ES-untreated-Arima-rep2/`
 
 ## 3) Create sample sheet
 
@@ -31,7 +31,7 @@ ln -sn /gpfs/data/courses/bmscga2604/chromatin_organization/HiC/ES_rep2/ES-HiC-A
 
 cd ..
 
-./create-sample-sheet.tcsh mm10	# the only argument needed is the genome-build you want to use (e.g: mm10, h19, hg38..)
+`./create-sample-sheet.tcsh mm10`	# the only argument needed is the genome-build you want to use (e.g: mm10, h19, hg38..)
 
 ## 4) Check the sample sheet to make sure it was filled correctly (edit the file manually if it is not)
 
@@ -40,9 +40,9 @@ cd ..
 
 ### Go to the pipeline main directory: 'hic-bench/pipelines/hicseq-standard'
 
-cd ..
+`cd ..`
 
-./run
+`./run`
 
 ## Some extra comments:
 
