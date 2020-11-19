@@ -33,7 +33,7 @@ cd ..
 
 `./create-sample-sheet.tcsh mm10`	# the only argument needed is the genome-build you want to use (e.g: mm10, h19, hg38..)
 
-## 4) Check the sample sheet. Edit it if needed.
+## 4) Check the sample sheet is correct. Edit it manually if needed.
 
 
 ## 5) Run the pipeline
