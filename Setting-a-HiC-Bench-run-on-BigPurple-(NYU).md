@@ -25,7 +25,7 @@ Here we create symlinks to avoid copying multiple heavy files.
 
 `ln -sn /gpfs/data/courses/bmscga2604/chromatin_organization/HiC/ES_rep2/ES-HiC-Arima_2_* ES-untreated-Arima-rep2/`
 
-## 3) Create sample sheet
+## 3) Create a sample sheet
 
 ### Go back to 'hic-bench/pipelines/hicseq-standard/inputs/' and run the _create-sample-sheet.tcsh_ script
 
