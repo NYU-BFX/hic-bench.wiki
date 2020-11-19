@@ -37,8 +37,7 @@ cd ..
 
 `./create-sample-sheet.tcsh mm10`	# the only argument required is the genome version (e.g. hg19)
 
-## 4) Check the sample sheet. Edit it manually if needed.
-
+## 4) Check the sample sheet and edit it manually if needed.
 
 ## 5) Run the pipeline
 
