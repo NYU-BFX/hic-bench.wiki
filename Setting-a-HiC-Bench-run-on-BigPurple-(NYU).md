@@ -64,7 +64,7 @@ The `./run` script will run the pipeline sequentially:
 
 6a. create IC normalized contact-matrix
 
-... etc
+...
 
 If any error is found at any step the pipeline will stop. If that happens try to find the source of the error (or ask for help). After fixing the problem remove the `<step>/results/` directory of the step that failed
 and re run the step using the step's own `./run` script.
