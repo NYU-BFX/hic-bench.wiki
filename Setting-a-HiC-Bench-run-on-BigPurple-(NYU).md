@@ -3,7 +3,7 @@ module load git
 
 `git clone --depth 1 https://github.com/NYU-BFX/hic-bench.git`
 
-## 2) Make sample directories
+## 2) Organize the fastq files
 
 ### i) First make a 'fastq' directory in 'hic-bench/pipelines/hicseq-standard/inputs/'
 
