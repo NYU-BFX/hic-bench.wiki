@@ -69,4 +69,4 @@ The `./run` script will run the pipeline sequentially:
 
 ...
 
-If any error is found at any step of the pipeline the run will stop. If that happens try to find the step and the source of the error (or ask for help). After fixing the problem remove the `<step>/results/` directory of the step that failed and re run the step using the step's own `./run` script.
+If any error is found at any step of the pipeline the run will stop. If that happens try to find the step that failed and the source of the error. After fixing the problem remove the `<step>/results/` directory of the step that failed and re run that step using the step's own `./run` script.
