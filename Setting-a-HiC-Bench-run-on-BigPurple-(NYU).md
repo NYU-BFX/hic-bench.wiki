@@ -49,7 +49,7 @@ cd ..
 
 ## Some extra comments:
 
-The `./run` script will run the pipeline sequentially:
+The `./run` script in the pipeline's main directory will run the pipeline sequentially:
 
 1a. alignment (e.g. bwa, bowtie2)
 
