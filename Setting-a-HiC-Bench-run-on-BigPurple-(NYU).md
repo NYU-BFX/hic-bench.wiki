@@ -45,11 +45,11 @@ cd ..
 
 `cd ..`
 
-`./run`
+`sbatch submit_main_run.sh`
 
 ## Some extra comments:
 
-The `./run` script in the pipeline's main directory will run the pipeline sequentially:
+The `submit_main_run.sh` script will submit a job to run the pipeline's main `./run` script. This will run the pipeline sequentially:
 
 1a. alignment (e.g. bwa, bowtie2)
 
@@ -69,4 +69,4 @@ The `./run` script in the pipeline's main directory will run the pipeline sequen
 
 ...
 
-If any error is found at any step of the pipeline the run will stop. If that happens try to find the step that failed and the source of the error. After fixing the problem remove the `<step>/results/` directory of the step that failed and re run that step using the step's own `./run` script.
+If any error is found at any step of the pipeline the run will stop. If that happens try to find the step that failed and the source of the error. After fixing the problem remove the `<step>/results/` directory of the step that failed and re run that step using the step's own `./run` script: `sbatch submit_step_run.sh`.
