@@ -51,7 +51,7 @@ cd ..
 
 The `./run` script will run the pipeline sequentially:
 
-1a. binary contact matrix generation (e.g. hic, h5, mcool)
+1a. alignment
 
 2a. filtering
 
