@@ -51,7 +51,7 @@ cd ..
 
 The `./run` script will run the pipeline sequentially:
 
-1a. alignment
+1a. alignment (e.g. bwa, bowtie2)
 
 2a. filtering
 
@@ -59,7 +59,7 @@ The `./run` script will run the pipeline sequentially:
 
 3a. contact matrix generation in binary format (e.g. hic, h5, mcool)
 
-4a. compartments identification
+4a. compartments identification (e.g. homer, cscore)
 
 4b. compile compartments statistics
 
