@@ -37,7 +37,7 @@ cd ..
 
 `./create-sample-sheet.tcsh mm10`	# the only argument required is the genome version (e.g. hg19)
 
-## 4) Check the sample sheet and edit it manually if needed.
+## 4) Check the sample sheet and edit it manually if needed
 
 ## 5) Run the pipeline
 
@@ -69,4 +69,4 @@ The `submit_main_run.sh` script will submit a job to run the pipeline's main `./
 
 ...
 
-If any error is found at any step of the pipeline the run will stop. If that happens try to find the step that failed and the source of the error. After fixing the problem remove the `<step>/results/` directory of the step that failed and re run that step using the step's own `./run` script: `sbatch submit_step_run.sh`.
+If any error is found at any step of the pipeline the run will stop. If that happens try to find the step that failed and the source of the error. After fixing the problem remove the `<step>/results/` directory of the step that failed and re run that step using the step's own `./run` script: `sbatch <step>/submit_step_run.sh`.
