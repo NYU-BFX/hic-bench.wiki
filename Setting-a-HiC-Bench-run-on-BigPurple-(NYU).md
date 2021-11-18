@@ -57,10 +57,10 @@ Start the alignment run:
 
 `sbatch submit_run.sh`
 
-## 7) Repeat the same with the following steps.
+After the filtering step has finish you can run the next steps by following the same instructions: 1) go to next step directory 2) start step run.
 
 
-### Running all the steps sequentially:
+## RUN Running all the steps sequentially:
 
 ### Go to the pipeline main directory: 'hic-bench/pipelines/hicseq-standard'
 
