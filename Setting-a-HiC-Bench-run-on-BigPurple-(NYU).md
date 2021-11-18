@@ -39,7 +39,28 @@ cd ..
 
 ## 4) Check the sample sheet and edit it manually if needed
 
-## 5) Run the pipeline
+## 5) Run the alignment step
+
+Go to the alignment step directory: 'hic-bench/pipelines/hicseq-standard/__01-align'
+
+Start the alignment run:
+
+`sbatch submit_run.sh`
+
+## 6) Wait until the alignment is finished. Then run the filtering step.
+
+Go to the filter step directory:
+
+'hic-bench/pipelines/hicseq-standard/__01-align'
+
+Start the alignment run:
+
+`sbatch submit_run.sh`
+
+## 7) Repeat the same with the following steps.
+
+
+### Running all the steps sequentially:
 
 ### Go to the pipeline main directory: 'hic-bench/pipelines/hicseq-standard'
 
