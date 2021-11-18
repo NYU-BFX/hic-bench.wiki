@@ -57,7 +57,7 @@ Start the alignment run:
 
 `sbatch submit_run.sh`
 
-After the filtering step has finish you can run the next steps by following the same instructions: 1) go to next step directory 2) start step run.
+Once the filtering step has finished then you can run the next steps by following the same instructions: 1) go to next step directory 2) start the step run.
 
 
 ## RUN Running all the steps sequentially:
