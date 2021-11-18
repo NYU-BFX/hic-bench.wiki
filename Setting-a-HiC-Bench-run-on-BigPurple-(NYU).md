@@ -68,7 +68,7 @@ Once the filtering step has finished then you can run the next steps by followin
 
 `sbatch submit_main_run.sh`
 
-## comments:
+## Comments:
 
 The `submit_main_run.sh` script will submit a job to run the pipeline's main `./run` script. This will run the pipeline's steps sequentially:
 
