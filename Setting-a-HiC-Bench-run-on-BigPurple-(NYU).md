@@ -70,7 +70,7 @@ Once the filtering step has finished then you can run the next steps by followin
 
 ## comments:
 
-The `submit_main_run.sh` script will submit a job to run the pipeline's main `./run` script. This will run the pipeline sequentially:
+The `submit_main_run.sh` script will submit a job to run the pipeline's main `./run` script. This will run the pipeline's steps sequentially:
 
 1a. alignment (e.g. bwa, bowtie2)
 
