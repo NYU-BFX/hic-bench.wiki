@@ -41,7 +41,7 @@ cd ..
 
 ## 5) Run the alignment step
 
-Go to the alignment step directory: 'hic-bench/pipelines/hicseq-standard/__01-align'
+Go to the alignment step directory: 'hic-bench/pipelines/hicseq-standard/__01a-align'
 
 Start the alignment run:
 
@@ -51,7 +51,7 @@ Start the alignment run:
 
 Go to the filter step directory:
 
-'hic-bench/pipelines/hicseq-standard/__01-align'
+'hic-bench/pipelines/hicseq-standard/__02a-filter'
 
 Start the alignment run:
 
