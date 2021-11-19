@@ -53,7 +53,7 @@ Go to the filter step directory:
 
 'hic-bench/pipelines/hicseq-standard/__02a-filter'
 
-Start the alignment run:
+Start the filter run:
 
 `sbatch submit_run.sh`
 
