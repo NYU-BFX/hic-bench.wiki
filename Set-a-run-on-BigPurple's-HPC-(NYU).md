@@ -3,7 +3,7 @@ HiC-Bench is designed to work on the NYULMC HPC BigPurple cluster using the SLUR
 In this example we show how to set and start a HiC-Bench run on BigPurple using two human embryonic stem cell replicates (ES) from the Apostolou Lab. 
 
 ## 1) Download and install HiC-Bench
-module load git
+`module load git`
 
 `git clone --depth 1 https://github.com/NYU-BFX/hic-bench.git`
 
