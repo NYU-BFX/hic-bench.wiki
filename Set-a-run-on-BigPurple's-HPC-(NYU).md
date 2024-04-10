@@ -1,6 +1,6 @@
 HiC-Bench is designed to work on the NYULMC HPC BigPurple cluster using the SLURM job scheduler. This pipeline can work in other environments but that would require several modifications.
 
-In this example we show how to set and start a HiC-Bench run on BigPurple using two human embryonic stem cell replicates (ES) from the Apostolou Lab. 
+In this example we show how to set and start a HiC-Bench run on BigPurple using two samples, mouse embryonic stem cells (ES) and mouse embryonic fibroblasts (MEF) from the Apostolou Lab. 
 
 ## 1) Download and install HiC-Bench
 `module load git`
@@ -15,78 +15,46 @@ In this example we show how to set and start a HiC-Bench run on BigPurple using 
 
 `mkdir fastq`
 
-### ii) Create directories for every sample/replicate
+### ii) Create directories for every sample and populate them with the respective fastq files.
+`cd fastq`
+
+`ln -sn /gpfs/data/courses/bminga3004/2024/Practicum11/HiC/fastq/ES-untreated-Arima-rep1/ ./`
+
+`ln -sn /gpfs/data/courses/bminga3004/2024/Practicum11/HiC/fastq/MEF-untreated-Arima-rep1/ ./`
+
 Format recommended: **celltype-treatment-enzyme-replicate**
+This directory format with 4 fields separated by "-" will help fill the sample sheet correctly. 
+In this example we already provided pre-formated directories and we just generated symbolic links of them.
 
-This directory format will help fill the sample sheet correctly without further modifications.
+## 3) Create a sample sheet using the "create-sample-sheet.tcsh" script.
 
-`mkdir ES-untreated-Arima-rep1 ES-untreated-Arima-rep2`
+`cd ..`
 
-### iii) Populate the sample directories with the fastq files
-Here we create symbolic links to avoid copying multiple heavy files.
-
-`ln -sn /gpfs/data/courses/bmscga2604/chromatin_organization/HiC/ES_rep1/ES-HiC-Arima_1_* ES-untreated-Arima-rep1/`
-
-`ln -sn /gpfs/data/courses/bmscga2604/chromatin_organization/HiC/ES_rep2/ES-HiC-Arima_2_* ES-untreated-Arima-rep2/`
-
-## 3) Create a sample sheet
-
-### Go back to 'hic-bench/pipelines/hicseq-standard/inputs/' and run the _create-sample-sheet.tcsh_ script
-
-cd ..
-
-`./create-sample-sheet.tcsh mm10`	# the only argument required is the genome version (e.g. hg19)
+`./create-sample-sheet.tcsh mm10`	# the only argument required is the genome version (e.g. hg19, hg38, mm10)
 
 ## 4) Check the sample sheet and edit it manually if needed
 
 ## 5) Run the alignment step
 
-Go to the alignment step directory: 'hic-bench/pipelines/hicseq-standard/__01a-align'
+Go to the alignment step directory'hic-bench/pipelines/hicseq-standard/__01a-align' and start the alignment run:
 
-Start the alignment run:
+`cd ../__01a-align`
 
-`sbatch submit_run.sh`
+`sbatch submit_step_run.sh`
 
-## 6) Wait until the alignment is finished. Then run the filtering step.
+## 6) Wait until the alignment is finished. Then run the filter step.
 
-Go to the filter step directory:
+Go to the filter step directory 'hic-bench/pipelines/hicseq-standard/__02a-filter' and start the filter run the same way:
 
-'hic-bench/pipelines/hicseq-standard/__02a-filter'
+Once the filtering step has finished then you can run the next steps by following the same instructions. Some of the most used steps are:
 
-Start the filter run:
+'__02b-filter-stats': Produce barplots with important QC information.
 
-`sbatch submit_run.sh`
+'__03a-tracks': Generate .hic files which can be visualized on Juicebox Web App (https://www.aidenlab.org/juicebox/). 
 
-Once the filtering step has finished then you can run the next steps by following the same instructions: 1) go to next step directory 2) start the step run.
+'__05a-matrix-filtered' and '__06a-matrix-ic': Make normalized contact matrices.
 
-
-## EXTRA: Running all the steps sequentially:
-
-### Go to the pipeline main directory: 'hic-bench/pipelines/hicseq-standard'
-
-`cd ..`
-
-`sbatch submit_main_run.sh`
+'__09a-domains': Identify topologically associated domains (TADs).
 
 
-The `submit_main_run.sh` script will submit a job to run the pipeline's main `./run` script. This will run the pipeline's steps sequentially:
 
-1a. alignment (e.g. bwa, bowtie2)
-
-2a. filtering
-
-2b. compile filter statistics
-
-3a. contact matrix generation in binary format (e.g. hic, h5, mcool)
-
-4a. compartments identification (e.g. homer, cscore)
-
-4b. compile compartments statistics
-
-5a. create filtered contact-matrix in 2D format
-
-6a. create IC normalized contact-matrix
-
-...
-
-If any error is found at any step of the pipeline the run will stop. If that happens try to find the step that failed and the source of the error. After fixing the problem remove the `<step>/results/` directory of the step that failed and re run that step using the step's own `./run` script: `sbatch <step>/submit_step_run.sh`.
