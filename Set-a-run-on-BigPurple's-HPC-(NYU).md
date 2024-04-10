@@ -46,7 +46,11 @@ Go to the alignment step directory'hic-bench/pipelines/hicseq-standard/__01a-ali
 
 Go to the filter step directory 'hic-bench/pipelines/hicseq-standard/__02a-filter' and start the filter run the same way:
 
-Once the filtering step has finished then you can run the next steps by following the same instructions. Some of the most used steps are:
+
+***
+
+
+Once the filtering step has finished then you can run the next steps by following the same instructions. Some of the most used steps are following:
 
 '__02b-filter-stats': Produce barplots with important QC information.
 
