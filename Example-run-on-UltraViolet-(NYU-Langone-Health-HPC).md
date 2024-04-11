@@ -54,9 +54,9 @@ Once the filtering step has finished then you can run the next steps by followin
 
 '__02b-filter-stats': Produce barplots with important QC information.
 
-'__03a-tracks': Generate .hic files which can be visualized on Juicebox Web App (https://www.aidenlab.org/juicebox/). 
+'__03a-tracks': Generate contact matrices in '.hic' format which are highly compressed binary files. These files can be visualized on the Juicebox Web App (https://www.aidenlab.org/juicebox/). 
 
-'__05a-matrix-filtered' and '__06a-matrix-ic': Make normalized contact matrices.
+'__05a-matrix-filtered' and '__06a-matrix-ic': Make normalized contact matrices in standard text format.
 
 '__09a-domains': Identify topologically associated domains (TADs).
 
