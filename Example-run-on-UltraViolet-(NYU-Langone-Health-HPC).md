@@ -50,7 +50,7 @@ Go to the filter step directory 'hic-bench/pipelines/hicseq-standard/__02a-filte
 ***
 
 
-Once the filtering step has finished then you can run the next steps by following the same instructions. Some of the most used steps are following:
+Once the filtering step has finished then you can run the next steps by following the same instructions. Some of the most used steps are the following:
 
 '__02b-filter-stats': Produce barplots with important QC information.
 
