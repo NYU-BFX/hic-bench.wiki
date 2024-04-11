@@ -1,6 +1,6 @@
-HiC-Bench is designed to work on the NYULMC HPC BigPurple cluster using the SLURM job scheduler. This pipeline can work in other environments but that would require several modifications.
+HiC-Bench is designed to work on the NYULMC HPC UltraViolet cluster using the SLURM job scheduler. This pipeline can work in other environments but that would require several modifications.
 
-In this example we show how to set and start a HiC-Bench run on BigPurple using two samples, mouse embryonic stem cells (ES) and mouse embryonic fibroblasts (MEF) from the Apostolou Lab. 
+In this example we show how to set and start a HiC-Bench run on this HPC using two samples: mouse embryonic stem cells (ES) and mouse embryonic fibroblasts (MEF). 
 
 ## 1) Download and install HiC-Bench
 `module load git`
