@@ -23,7 +23,7 @@ In this example we show how to set and start a HiC-Bench run on this HPC using t
 `ln -sn /gpfs/data/courses/bminga3004/2024/Practicum11/HiC/fastq/MEF-untreated-Arima-rep1/ ./`
 
 Format recommended: **celltype-treatment-enzyme-replicate**
-This directory format with 4 fields separated by "-" will help fill the sample sheet correctly. 
+This directory format with 4 fields separated by "-" will help fill the sample sheet correctly in the next step. 
 In this example we already provided pre-formated directories and we just generated symbolic links of them.
 
 ## 3) Create a sample sheet using the "create-sample-sheet.tcsh" script.
